@@ -17,6 +17,7 @@ I build modern, mobile-first websites for restaurants, local businesses and grow
 - [ShopPulse Admin](https://vijaythewebdev.github.io/dashboard-sample/) — admin dashboard sample
 - [Velmara](https://vijaythewebdev.github.io/fashion-e-commerce-sample/) — fashion e-commerce sample
 - [Kayal House](https://vijaythewebdev.github.io/hotel-sample/) — Kerala hotel/homestay sample
+- [SmileCare Dental Studio](https://vijaythewebdev.github.io/dental-clinic-sample/) — dental clinic sample
 
 ## Tech Used
 
