@@ -12,6 +12,7 @@ I build modern, mobile-first websites for restaurants, local businesses and grow
 
 ## Featured Work
 
+- [PulseBoard Dashboard](https://vijaythewebdev.github.io/react-tailwind-dashboard/) — React + Tailwind dashboard sample
 - [Lumière Salon & Spa](https://vijaythewebdev.github.io/salon-booking-sample/) — salon booking sample
 - [Meenachil Estates](https://vijaythewebdev.github.io/real-estate-sample/) — real estate sample
 - [ShopPulse Admin](https://vijaythewebdev.github.io/dashboard-sample/) — admin dashboard sample
