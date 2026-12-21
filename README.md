@@ -12,12 +12,11 @@ I build modern, mobile-first websites for restaurants, local businesses and grow
 
 ## Featured Work
 
-- Kongu Kitchen — restaurant website sample demo
-- [Elite Mens Wear](https://vijaythewebdev.github.io/A-Simple-E-commerce-site/) — e-commerce UI demo
-- [Publishing Company](https://vijaythewebdev.github.io/A-Landing-Page/) — landing page demo
-- [SolMusic](https://vijaythewebdev.github.io/Responsive-Music-Website/) — responsive music website
-- [Text To Speech](https://vijaythewebdev.github.io/Text-To-Speech/) — interactive web app
-- [Product Reveal Animation](https://vijaythewebdev.github.io/Product-Reveal-Animation/) — animation showcase
+- [Lumière Salon & Spa](https://vijaythewebdev.github.io/salon-booking-sample/) — salon booking sample
+- [Meenachil Estates](https://vijaythewebdev.github.io/real-estate-sample/) — real estate sample
+- [ShopPulse Admin](https://vijaythewebdev.github.io/dashboard-sample/) — admin dashboard sample
+- [Velmara](https://vijaythewebdev.github.io/fashion-e-commerce-sample/) — fashion e-commerce sample
+- [Kayal House](https://vijaythewebdev.github.io/hotel-sample/) — Kerala hotel/homestay sample
 
 ## Tech Used
 
