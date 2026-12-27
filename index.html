@@ -59,6 +59,8 @@ nav{display:flex;align-items:center;gap:18px;min-height:68px;position:relative}
 .nav-links{display:flex;gap:6px;margin-left:auto;align-items:center}
 .nav-links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:12px 12px;border-radius:999px;color:var(--hero-soft)}
 .nav-links a:hover{color:#fff;background:rgba(16,185,129,.16)}
+.nav-links a.active{color:#fff;background:rgba(16,185,129,.24)}
+.nav-links a:active{background:rgba(16,185,129,.32)}
 .nav-links .nav-cta{display:none}
 .nav-toggle{display:none;width:48px;height:48px;margin-left:auto;flex:none;cursor:pointer;
   border-radius:14px;border:1px solid rgba(167,243,208,.4);background:rgba(16,185,129,.12);color:#fff;
@@ -70,6 +72,8 @@ section[id],main[id]{scroll-margin-top:84px}
   font:700 .96rem Inter,sans-serif;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
 .btn-accent{background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 34px -12px rgba(234,88,12,.75)}
 .btn-accent:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.chip:active{transform:scale(.96)}
 .btn-ghost{background:transparent;color:var(--hero-ink);border:1px solid rgba(167,243,208,.4)}
 .btn-ghost:hover{border-color:var(--secondary);transform:translateY(-2px)}
 .btn-nav{min-height:44px;padding:10px 18px}
@@ -209,24 +213,37 @@ section{padding:92px 0}
 .card-body p{color:var(--muted);margin:9px 0 16px;font-size:.97rem}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .tags span{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--ink-soft);border:1px solid var(--line)}
-.card-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:750;text-decoration:none;color:var(--primary)}
-.card-link svg{transition:transform .2s ease}
-.card-link:hover svg{transform:translate(3px,-3px)}
-.card-link.static{color:var(--muted);cursor:default}
+.filter-status{color:var(--muted);font-size:.9rem;font-weight:600;margin:-14px 0 22px}
+.card{cursor:pointer}
+.card:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.card-title a,.card-title button{color:inherit;text-decoration:none;background:none;border:0;padding:0;
+  font:inherit;letter-spacing:inherit;cursor:pointer;text-align:left}
+.card-title a::after,.card-title button::after{content:"";position:absolute;inset:0;z-index:4;border-radius:26px}
+.card-title a:focus-visible,.card-title button:focus-visible{outline:none}
+.card-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:750;color:var(--primary)}
+.card-cta svg{transition:transform .2s ease}
+.card:hover .card-cta svg{transform:translate(3px,-3px)}
 @media(max-width:860px){.work-grid{grid-template-columns:1fr}}
 
 /* services */
 .svc{border-top:1.5px solid var(--line)}
-.svc-row{display:grid;grid-template-columns:84px 1fr 1.15fr;gap:22px;align-items:baseline;
-  padding:30px 6px;border-bottom:1.5px solid var(--line);transition:background .25s ease,padding-left .25s ease}
+.svc-row{display:grid;grid-template-columns:84px 1fr 1.15fr auto;gap:22px;align-items:center;
+  padding:30px 6px;border-bottom:1.5px solid var(--line);text-decoration:none;color:inherit;cursor:pointer;
+  transition:background .25s ease,padding-left .25s ease}
 .svc-row:hover{background:var(--card);padding-left:18px}
+.svc-row:active{background:var(--card)}
 .svc-row .n{font-family:Archivo,sans-serif;font-weight:860;color:var(--accent);font-size:1.1rem}
 .svc-row h3{font-size:clamp(1.3rem,3vw,1.8rem);text-transform:uppercase}
 .svc-row p{margin:0;color:var(--muted)}
-@media(max-width:720px){.svc-row{grid-template-columns:52px 1fr}.svc-row p{grid-column:2}}
+.svc-cta{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 18px;border-radius:999px;
+  border:1.5px solid var(--primary);color:var(--primary);font-weight:750;font-size:.9rem;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+.svc-row:hover .svc-cta,.svc-row:focus-visible .svc-cta{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:720px){.svc-row{grid-template-columns:52px 1fr}.svc-row p{grid-column:2}
+  .svc-cta{grid-column:2;justify-self:start}}
 .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
-.skills span{padding:11px 19px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:.92rem;transition:all .2s ease}
-.skills span:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px)}
+.skills span{padding:11px 19px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink-soft);font-weight:700;font-size:.92rem}
 
 /* process + price */
 .process{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
@@ -373,16 +390,17 @@ footer{background:var(--hero-bg);color:var(--hero-soft);padding:40px 0 calc(40px
       <div class="sec-head reveal">
         <div><span class="step-tag mono">02 — Selected work</span>
         <h2>Live demos,<br><em>open &amp; tap.</em></h2></div>
-        <p>Every project below is a sample/demo build you can open live — the same standard your business website would be built to.</p>
+        <p>Seven live demos you can open and tap, plus one concept preview — the same standard your business website would be built to.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filter projects">
-        <button class="chip" data-filter="all" aria-pressed="true">All work</button>
-        <button class="chip" data-filter="business" aria-pressed="false">Local business</button>
-        <button class="chip" data-filter="booking" aria-pressed="false">Booking</button>
-        <button class="chip" data-filter="dashboard" aria-pressed="false">Dashboards</button>
-        <button class="chip" data-filter="commerce" aria-pressed="false">E-commerce</button>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All work</button>
+        <button type="button" class="chip" data-filter="business" aria-pressed="false">Local business</button>
+        <button type="button" class="chip" data-filter="booking" aria-pressed="false">Booking</button>
+        <button type="button" class="chip" data-filter="dashboard" aria-pressed="false">Dashboards</button>
+        <button type="button" class="chip" data-filter="commerce" aria-pressed="false">E-commerce</button>
       </div>
+      <p class="filter-status" id="filter-status" role="status">Showing all 8 projects — tap any card to open it.</p>
 
       <div class="work-grid" id="work-grid"></div>
     </div>
@@ -397,14 +415,26 @@ footer{background:var(--hero-bg);color:var(--hero-soft);padding:40px 0 calc(40px
         <p>Complete websites, designed and built end to end — you bring your business details, I handle the rest.</p>
       </div>
       <div class="svc">
-        <div class="svc-row reveal"><span class="n">/01</span><h3>Restaurant &amp; local business websites</h3>
-          <p>Menus, photos, location and opening hours in one premium page that makes your business look established.</p></div>
-        <div class="svc-row reveal"><span class="n">/02</span><h3>Salon &amp; clinic booking websites</h3>
-          <p>Services, specialists and appointment booking flows that turn profile visitors into confirmed customers.</p></div>
-        <div class="svc-row reveal"><span class="n">/03</span><h3>WhatsApp ordering &amp; enquiry</h3>
-          <p>Customers build an order or enquiry on your site and send it to your WhatsApp in one tap — no app needed.</p></div>
-        <div class="svc-row reveal"><span class="n">/04</span><h3>Responsive, mobile-first design</h3>
-          <p>Fast, smooth and thumb-friendly on Android phones first, then scaled up beautifully for tablet and desktop.</p></div>
+        <a class="svc-row reveal" href="#contact" data-enquiry-type="Restaurant / café" data-enquiry-label="Restaurant website"
+           data-enquiry-message="I need a restaurant / local business website with menu, photos, location and opening hours. Please share pricing.">
+          <span class="n">/01</span><h3>Restaurant &amp; local business websites</h3>
+          <p>Menus, photos, location and opening hours in one premium page that makes your business look established.</p>
+          <span class="svc-cta">Start enquiry →</span></a>
+        <a class="svc-row reveal" href="#contact" data-enquiry-type="Salon / spa" data-enquiry-label="Booking website"
+           data-enquiry-message="I need a salon / clinic booking website with services and appointment booking. Please share pricing.">
+          <span class="n">/02</span><h3>Salon &amp; clinic booking websites</h3>
+          <p>Services, specialists and appointment booking flows that turn profile visitors into confirmed customers.</p>
+          <span class="svc-cta">Start enquiry →</span></a>
+        <a class="svc-row reveal" href="#contact" data-enquiry-type="Other local business" data-enquiry-label="WhatsApp ordering"
+           data-enquiry-message="I need WhatsApp ordering / enquiry on my business website so customers can order in one tap. Please share pricing.">
+          <span class="n">/03</span><h3>WhatsApp ordering &amp; enquiry</h3>
+          <p>Customers build an order or enquiry on your site and send it to your WhatsApp in one tap — no app needed.</p>
+          <span class="svc-cta">Start enquiry →</span></a>
+        <a class="svc-row reveal" href="#contact" data-enquiry-type="Other local business" data-enquiry-label="Mobile-first website"
+           data-enquiry-message="I need a responsive, mobile-first website for my business. Please share pricing.">
+          <span class="n">/04</span><h3>Responsive, mobile-first design</h3>
+          <p>Fast, smooth and thumb-friendly on Android phones first, then scaled up beautifully for tablet and desktop.</p>
+          <span class="svc-cta">Start enquiry →</span></a>
       </div>
       <div class="skills reveal" aria-label="Skills">
         <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
@@ -447,7 +477,7 @@ footer{background:var(--hero-bg);color:var(--hero-soft);padding:40px 0 calc(40px
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           <a href="https://github.com/VijayTheWebDev" target="_blank" rel="noopener"><span><small>Code &amp; projects on</small>GitHub — VijayTheWebDev</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a href="https://vijaythewebdev.github.io/portfolio/" target="_blank" rel="noopener"><span><small>Current portfolio</small>vijaythewebdev.github.io/portfolio</span>
+          <a href="#work"><span><small>See the work first</small>Live demos &amp; concept preview</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
@@ -490,12 +520,20 @@ footer{background:var(--hero-bg);color:var(--hero-soft);padding:40px 0 calc(40px
 /* mobile nav menu */
 var navToggle = document.getElementById('nav-toggle');
 var navLinks = document.getElementById('nav-links');
+var menuIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+var closeIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function setMenu(open){
   navLinks.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navToggle.innerHTML = open ? closeIcon : menuIcon;
 }
-navToggle.addEventListener('click', function(){
+var lastToggle = 0;
+navToggle.addEventListener('click', function(e){
+  e.stopPropagation(); /* icon swap detaches the tap target; keep the outside-click closer out of it */
+  var now = Date.now();
+  if (now - lastToggle < 350) return; /* ignore ghost double-clicks from webviews */
+  lastToggle = now;
   setMenu(!navLinks.classList.contains('open'));
 });
 navLinks.querySelectorAll('a').forEach(function(a){
@@ -558,10 +596,15 @@ projects.forEach(function(p, i){
   card.dataset.cat = p.cat;
   card.style.setProperty('--d', (i % 2) * 0.08 + 's');
   var tags = p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('');
-  var link = p.url
-    ? '<a class="card-link" href="' + p.url + '" target="_blank" rel="noopener">Open live demo ' +
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
-    : '<span class="card-link static">Concept preview — shown on request</span>';
+  var arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+  /* Whole card is the tap target: the title link/button stretches over it. */
+  var heading = p.url
+    ? '<h3 class="card-title"><a href="' + p.url + '" target="_blank" rel="noopener" aria-label="Open ' + p.name + ' live demo (opens in new tab)">' + p.name + '</a></h3>'
+    : '<h3 class="card-title"><button type="button" data-enquiry-type="Restaurant / café" data-enquiry-label="Cafe Junction" ' +
+      'data-enquiry-message="I saw the Cafe Junction concept preview. I would like a similar premium website for my café / restaurant. Please share pricing." ' +
+      'aria-label="Ask about the Cafe Junction concept">' + p.name + '</button></h3>';
+  var cta = '<span class="card-cta" aria-hidden="true">' +
+    (p.url ? 'Open live demo ' : 'Ask about this concept ') + arrow + '</span>';
   card.innerHTML =
     '<div class="mock" style="background:' + p.bg + '">' +
       '<span class="badge">' + p.badge + '</span>' +
@@ -570,21 +613,35 @@ projects.forEach(function(p, i){
       '<div class="mock-sub">' + p.sub + '</div>' +
       '<div class="blocks" aria-hidden="true"><i></i><i></i><i></i></div>' +
     '</div>' +
-    '<div class="card-body"><h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
-    '<div class="tags">' + tags + '</div>' + link + '</div>';
+    '<div class="card-body">' + heading + '<p>' + p.desc + '</p>' +
+    '<div class="tags">' + tags + '</div>' + cta + '</div>';
   grid.appendChild(card);
 });
 
 /* filters */
 var chips = document.querySelectorAll('.chip');
+var filterStatus = document.getElementById('filter-status');
 chips.forEach(function(chip){
   chip.addEventListener('click', function(){
     chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
     chip.setAttribute('aria-pressed','true');
     var f = chip.dataset.filter;
+    var shown = 0;
     document.querySelectorAll('.card').forEach(function(card){
-      card.classList.toggle('hide', f !== 'all' && card.dataset.cat !== f);
+      var show = f === 'all' || card.dataset.cat === f;
+      card.classList.toggle('hide', !show);
+      if (show) {
+        shown++;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = '';
+        }
+      }
     });
+    filterStatus.textContent = f === 'all'
+      ? 'Showing all ' + shown + ' projects — tap any card to open it.'
+      : 'Showing ' + shown + ' ' + chip.textContent.trim().toLowerCase() + ' project' + (shown === 1 ? '' : 's') + ' — tap a card to open it.';
   });
 });
 
@@ -628,33 +685,88 @@ addEventListener('scroll', function(){
   bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
 }, {passive: true});
 
+/* scrollspy: highlight the nav link for the section on screen */
+if ('IntersectionObserver' in window) {
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      navLinks.querySelectorAll('a:not(.nav-cta)').forEach(function(a){
+        var current = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('active', current);
+        if (current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, {rootMargin: '-38% 0px -55% 0px'});
+  ['work','services','process','contact'].forEach(function(id){
+    var sec = document.getElementById(id);
+    if (sec) spy.observe(sec);
+  });
+}
+
 /* enquiry: mailto + copy, never a fake submission */
 var nameEl = document.getElementById('f-name'),
     typeEl = document.getElementById('f-type'),
     msgEl  = document.getElementById('f-msg'),
     sendEl = document.getElementById('send-mail'),
-    status = document.getElementById('copy-status');
+    copyStatus = document.getElementById('copy-status');
 function buildMessage(){
-  var name = nameEl.value.trim() || '(your name)';
+  var name = nameEl.value.trim();
   var msg = msgEl.value.trim() || 'I would like a website for my business. Please share details and pricing.';
-  return 'Hi Vijay, I am ' + name + '.\nBusiness type: ' + typeEl.value + '\n\n' + msg;
+  return (name ? 'Hi Vijay, I am ' + name + '.' : 'Hi Vijay,') +
+    '\nBusiness type: ' + typeEl.value + '\n\n' + msg;
 }
 function refreshMail(){
   sendEl.href = 'mailto:vijaythewebdev@gmail.com?subject=' +
     encodeURIComponent('Website enquiry — ' + typeEl.value) +
     '&body=' + encodeURIComponent(buildMessage());
 }
-[nameEl, typeEl, msgEl].forEach(function(el){ el.addEventListener('input', refreshMail); });
+[nameEl, typeEl, msgEl].forEach(function(el){
+  el.addEventListener('input', refreshMail);
+  el.addEventListener('change', refreshMail);
+});
 refreshMail();
-document.getElementById('copy-msg').addEventListener('click', function(){
+
+/* service rows + Cafe Junction card prefill the enquiry, then jump to it */
+document.querySelectorAll('[data-enquiry-message]').forEach(function(el){
+  el.addEventListener('click', function(){
+    if (el.dataset.enquiryType) typeEl.value = el.dataset.enquiryType;
+    msgEl.value = el.dataset.enquiryMessage;
+    refreshMail();
+    copyStatus.textContent = (el.dataset.enquiryLabel || 'Your') +
+      ' enquiry ready — add your name, then send.';
+    if (el.tagName === 'BUTTON') {
+      document.getElementById('contact').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    }
+  });
+});
+
+/* Enter in the form opens the email app instead of reloading the page */
+document.getElementById('enquiry').addEventListener('submit', function(e){
+  e.preventDefault();
+  refreshMail();
+  copyStatus.textContent = 'Opening your email app…';
+  sendEl.click();
+});
+sendEl.addEventListener('click', function(){
+  refreshMail();
+  copyStatus.textContent = 'Opening your email app…';
+});
+
+var copyBtn = document.getElementById('copy-msg');
+copyBtn.addEventListener('click', function(){
   var text = buildMessage();
-  function done(){ status.textContent = 'Copied — paste it anywhere.'; }
+  function done(){
+    copyStatus.textContent = 'Copied — paste it anywhere.';
+    copyBtn.textContent = 'Copied ✓';
+    setTimeout(function(){ copyBtn.textContent = 'Copy message'; }, 2000);
+  }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, function(){ status.textContent = text; });
+    navigator.clipboard.writeText(text).then(done, function(){ copyStatus.textContent = text; });
   } else {
     var ta = document.createElement('textarea');
     ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); done(); } catch(e) { status.textContent = text; }
+    try { document.execCommand('copy'); done(); } catch(e) { copyStatus.textContent = text; }
     ta.remove();
   }
 });
